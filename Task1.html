@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>K. Venugopalachari | Portfolio</title>
+
+  <style>
+
+    /* =========================
+       RESET
+    ========================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+
+      display: flex;
+      flex-direction: column;
+
+      background: #eef2ff;
+      color: #1e293b;
+    }
+
+
+    /* =========================
+       HEADER
+    ========================== */
+
+    header {
+      background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed,
+        #9333ea
+      );
+
+      color: white;
+
+      padding: 22px 50px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+
+    /* =========================
+       NAVIGATION
+    ========================== */
+
+    nav ul {
+      list-style: none;
+
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+
+      text-decoration: none;
+
+      font-size: 15px;
+      font-weight: bold;
+
+      padding: 8px 12px;
+
+      border-radius: 20px;
+
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: white;
+      color: #4f46e5;
+    }
+
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero {
+      padding: 80px 20px;
+
+      text-align: center;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          135deg,
+          #2563eb,
+          #7c3aed,
+          #db2777
+        );
+    }
+
+    .hero h2 {
+      font-size: 42px;
+
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 700px;
+
+      margin: auto;
+
+      font-size: 18px;
+
+      line-height: 1.7;
+
+      color: #f8fafc;
+    }
+
+
+    /* =========================
+       MAIN
+    ========================== */
+
+    main {
+      width: 90%;
+      max-width: 1150px;
+
+      margin: 50px auto;
+
+      display: flex;
+
+      gap: 30px;
+
+      flex-wrap: wrap;
+
+      align-items: stretch;
+    }
+
+
+    /* =========================
+       CARDS
+    ========================== */
+
+    .card {
+      flex: 1 1 300px;
+
+      padding: 30px;
+
+      border-radius: 18px;
+
+      background: white;
+
+      box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.08);
+
+      border-top: 6px solid #6366f1;
+
+      transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+
+      box-shadow:
+        0 15px 35px rgba(79, 70, 229, 0.2);
+    }
+
+
+    /* Different card colors */
+
+    #about {
+      border-top-color: #2563eb;
+    }
+
+    #projects {
+      border-top-color: #db2777;
+    }
+
+    #skills {
+      border-top-color: #16a34a;
+    }
+
+
+    .card h2 {
+      font-size: 23px;
+
+      margin-bottom: 18px;
+
+      color: #4f46e5;
+    }
+
+    #projects h2 {
+      color: #db2777;
+    }
+
+    #skills h2 {
+      color: #16a34a;
+    }
+
+
+    .card p {
+      color: #475569;
+
+      line-height: 1.8;
+
+      font-size: 15px;
+    }
+
+
+    /* =========================
+       PROJECT
+    ========================== */
+
+    .project-title {
+      color: #db2777;
+
+      font-size: 18px;
+
+      font-weight: bold;
+    }
+
+
+    /* =========================
+       SKILLS
+    ========================== */
+
+    .skills {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      margin-top: 20px;
+    }
+
+    .skill {
+      padding: 9px 16px;
+
+      border-radius: 25px;
+
+      font-size: 13px;
+
+      font-weight: bold;
+    }
+
+
+    .html {
+      background: #ffe4e6;
+      color: #e11d48;
+    }
+
+    .css {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    .javascript {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .java {
+      background: #ffedd5;
+      color: #c2410c;
+    }
+
+    .c {
+      background: #ede9fe;
+      color: #7c3aed;
+    }
+
+    .python {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+
+    /* =========================
+       CONTACT
+    ========================== */
+
+    .contact {
+      width: 90%;
+      max-width: 1150px;
+
+      margin: 0 auto 50px;
+
+      padding: 45px 25px;
+
+      text-align: center;
+
+      border-radius: 20px;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          135deg,
+          #0f172a,
+          #312e81,
+          #581c87
+        );
+
+      box-shadow:
+        0 10px 30px rgba(49, 46, 129, 0.25);
+    }
+
+    .contact h2 {
+      font-size: 28px;
+
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      margin: 10px 0;
+
+      color: #e2e8f0;
+    }
+
+    .contact a {
+      color: #67e8f9;
+
+      text-decoration: none;
+
+      font-weight: bold;
+
+      transition: 0.3s;
+    }
+
+    .contact a:hover {
+      color: #ffffff;
+
+      text-decoration: underline;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer {
+      margin-top: auto;
+
+      padding: 22px;
+
+      text-align: center;
+
+      background: #0f172a;
+
+      color: #94a3b8;
+
+      font-size: 14px;
+    }
+
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 768px) {
+
+      header {
+        flex-direction: column;
+
+        gap: 20px;
+
+        padding: 20px;
+      }
+
+      nav ul {
+        gap: 8px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 60px 20px;
+      }
+
+      .hero h2 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      main {
+        width: 92%;
+      }
+
+      .card {
+        flex: 1 1 100%;
+      }
+
+      .contact {
+        width: 92%;
+      }
+    }
+
+
+    @media (max-width: 480px) {
+
+      header h1 {
+        font-size: 21px;
+      }
+
+      .hero h2 {
+        font-size: 27px;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .contact h2 {
+        font-size: 24px;
+      }
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+
+  <header>
+
+    <h1>K. Venugopalachari</h1>
+
+    <nav aria-label="Main navigation">
+
+      <ul>
+
+        <li>
+          <a href="#about">About</a>
+        </li>
+
+        <li>
+          <a href="#projects">Projects</a>
+        </li>
+
+        <li>
+          <a href="#skills">Skills</a>
+        </li>
+
+        <li>
+          <a href="#contact">Contact</a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <section class="hero">
+
+    <h2>Welcome to My Portfolio 👋</h2>
+
+    <p>
+      I am a 2nd Year B.Tech CSE student at KL University,
+      Vaddeswaram, passionate about web development,
+      programming, and creating innovative projects.
+    </p>
+
+  </section>
+
+
+  <!-- =========================
+       MAIN CONTENT
+  ========================== -->
+
+  <main>
+
+
+    <!-- ABOUT -->
+
+    <section class="card" id="about">
+
+      <h2>👨‍💻 About Me</h2>
+
+      <p>
+        I am currently pursuing B.Tech in Computer Science
+        and Engineering at KL University, Vaddeswaram.
+        I enjoy learning new technologies and building
+        practical applications.
+      </p>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section class="card" id="projects">
+
+      <h2>🚀 Projects</h2>
+
+      <p>
+        <span class="project-title">
+          KLECommerce
+        </span>
+      </p>
+
+      <br>
+
+      <p>
+        An e-commerce website designed to provide users
+        with a simple, modern, and user-friendly online
+        shopping experience.
+      </p>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section class="card" id="skills">
+
+      <h2>🛠️ Skills</h2>
+
+      <p>
+        Technologies and programming languages I am
+        currently learning:
+      </p>
+
+
+      <div class="skills">
+
+        <span class="skill html">
+          HTML
+        </span>
+
+        <span class="skill css">
+          CSS
+        </span>
+
+        <span class="skill javascript">
+          JavaScript
+        </span>
+
+        <span class="skill java">
+          Java
+        </span>
+
+        <span class="skill c">
+          C
+        </span>
+
+        <span class="skill python">
+          Python
+        </span>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- =========================
+       CONTACT
+  ========================== -->
+
+  <section class="contact" id="contact">
+
+    <h2>Let's Connect 🤝</h2>
+
+    <p>
+      📧 Email:
+      <a href="mailto:gopal.software.study@gmail.com">
+        gopal.software.study@gmail.com
+      </a>
+    </p>
+
+    <p>
+      🔗 LinkedIn:
+      <a
+        href="https://www.linkedin.com/in/k-v-gopala-chari-140b60401/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View My LinkedIn Profile
+      </a>
+    </p>
+
+  </section>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer>
+
+    <p>
+      © 2026 K. Venugopalachari | Built with HTML & CSS
+    </p>
+
+  </footer>
+
+
+</body>
+
+</html>
