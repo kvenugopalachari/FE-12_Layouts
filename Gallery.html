@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Travel Blog</title>
+
+    <style>
+
+        /* ================= GENERAL ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff8e1, #e3f2fd);
+            color: #333;
+        }
+
+
+        /* ================= NAVIGATION ================= */
+
+        nav {
+            background: #12355b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ffd166;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 500px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 60px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(18, 53, 91, 0.65),
+                    rgba(18, 53, 91, 0.65)
+                ),
+                url("Pic1.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+            text-shadow: 2px 3px 6px black;
+        }
+
+        .hero p {
+            font-size: 21px;
+            max-width: 650px;
+            line-height: 1.6;
+        }
+
+        .hero-button {
+            margin-top: 25px;
+
+            padding: 14px 30px;
+
+            background: #ff7043;
+            color: white;
+
+            border: none;
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #ffca28;
+            color: #333;
+            transform: scale(1.05);
+        }
+
+
+        /* ================= GALLERY ================= */
+
+        .gallery-section {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            color: #12355b;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 17px;
+        }
+
+        .gallery {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 35px;
+        }
+
+
+        /* ================= PHOTO CARD ================= */
+
+        .photo {
+            background: white;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+            transition: transform 0.4s ease,
+                        box-shadow 0.4s ease;
+        }
+
+        .photo:hover {
+            transform: translateY(-10px);
+
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* ================= IMAGE ================= */
+
+        .image-container {
+            position: relative;
+
+            width: 100%;
+            height: 400px;
+
+            overflow: hidden;
+
+            cursor: pointer;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: transform 0.6s ease;
+        }
+
+        .photo:hover img {
+            transform: scale(1.15);
+        }
+
+
+        /* ================= IMAGE OVERLAY ================= */
+
+        .overlay {
+            position: absolute;
+
+            bottom: 0;
+            left: 0;
+            right: 0;
+
+            padding: 20px;
+
+            background: linear-gradient(
+                transparent,
+                rgba(0, 0, 0, 0.8)
+            );
+
+            color: white;
+
+            opacity: 0;
+
+            transition: opacity 0.4s ease;
+        }
+
+        .photo:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+
+        /* ================= CAPTION ================= */
+
+        .caption {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .caption h2 {
+            color: #e65100;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .caption p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+
+        /* Different title colors */
+
+        .photo:nth-child(1) .caption h2 {
+            color: #e91e63;
+        }
+
+        .photo:nth-child(2) .caption h2 {
+            color: #1976d2;
+        }
+
+        .photo:nth-child(3) .caption h2 {
+            color: #00897b;
+        }
+
+        .photo:nth-child(4) .caption h2 {
+            color: #f57c00;
+        }
+
+
+        /* ================= TRAVEL STORY ================= */
+
+        .story {
+            max-width: 900px;
+
+            margin: 20px auto 70px;
+
+            padding: 40px;
+
+            background: white;
+
+            border-radius: 18px;
+
+            text-align: center;
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .story h2 {
+            color: #12355b;
+
+            font-size: 32px;
+
+            margin-bottom: 15px;
+        }
+
+        .story p {
+            color: #555;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+        }
+
+
+        /* ================= LIGHTBOX ================= */
+
+        .lightbox {
+            display: none;
+
+            position: fixed;
+
+            z-index: 2000;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.9);
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+
+            border-radius: 10px;
+
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .close {
+            position: absolute;
+
+            top: 25px;
+            right: 40px;
+
+            color: white;
+
+            font-size: 45px;
+
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ffca28;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: linear-gradient(
+                135deg,
+                #12355b,
+                #673ab7
+            );
+
+            color: white;
+
+            text-align: center;
+
+            padding: 30px;
+        }
+
+        footer h3 {
+            margin-bottom: 10px;
+        }
+
+
+        /* ================= TABLET ================= */
+
+        @media (max-width: 900px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 600px) {
+
+            nav ul {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li a {
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .image-container {
+                height: 300px;
+            }
+
+            .story {
+                padding: 25px;
+            }
+
+            .close {
+                right: 20px;
+                top: 10px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav>
+
+        <div class="logo">
+            🌍 Travel Blog
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#gallery">Gallery</a>
+            </li>
+
+            <li>
+                <a href="#story">My Story</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <h1>Explore the World ✈️</h1>
+
+        <p>
+            Discover beautiful destinations,
+            experience different cultures,
+            and create memories that last forever.
+        </p>
+
+        <a href="#gallery" class="hero-button">
+            Explore Gallery
+        </a>
+
+    </section>
+
+
+
+    <!-- ================= GALLERY ================= -->
+
+    <section class="gallery-section" id="gallery">
+
+        <div class="section-title">
+
+            <h2>📸 Travel Photo Gallery</h2>
+
+            <p>
+                A collection of beautiful places from around the world
+            </p>
+
+        </div>
+
+
+        <div class="gallery">
+
+
+            <!-- PIC 1 -->
+
+            <div class="photo">
+
+                <div class="image-container"
+                     onclick="openImage('Pic1.jpg')">
+
+                    <img
+                        src="Pic1.jpg"
+                        alt="Travel Map with Camera and Passport"
+                    >
+
+                    <div class="overlay">
+
+                        <h3>🌍 The Journey Begins</h3>
+
+                        <p>Plan • Explore • Discover</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="caption">
+
+                    <h2>✈️ Travel Begins Here</h2>
+
+                    <p>
+                        Every great journey begins with a plan.
+                        A map, camera and passport are ready
+                        for the next adventure.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PIC 2 -->
+
+            <div class="photo">
+
+                <div class="image-container"
+                     onclick="openImage('Pic2.jpg')">
+
+                    <img
+                        src="Pic2.jpg"
+                        alt="Eiffel Tower in Paris"
+                    >
+
+                    <div class="overlay">
+
+                        <h3>🗼 Paris, France</h3>
+
+                        <p>Romance • Culture • History</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="caption">
+
+                    <h2>🗼 Paris, France 🇫🇷</h2>
+
+                    <p>
+                        Discover the beauty of Paris
+                        and admire the magnificent
+                        Eiffel Tower beside the Seine River.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PIC 3 -->
+
+            <div class="photo">
+
+                <div class="image-container"
+                     onclick="openImage('Pic3.jpg')">
+
+                    <img
+                        src="Pic3.jpg"
+                        alt="Burj Khalifa in Dubai"
+                    >
+
+                    <div class="overlay">
+
+                        <h3>🏙️ Dubai, UAE</h3>
+
+                        <p>Modern • Luxury • Adventure</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="caption">
+
+                    <h2>🏙️ Dubai, UAE 🇦🇪</h2>
+
+                    <p>
+                        Explore Dubai and admire the incredible
+                        Burj Khalifa reaching high into the sky.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PIC 4 -->
+
+            <div class="photo">
+
+                <div class="image-container"
+                     onclick="openImage('Pic4.jpg')">
+
+                    <img
+                        src="Pic4.jpg"
+                        alt="Taj Mahal in Agra"
+                    >
+
+                    <div class="overlay">
+
+                        <h3>🕌 Agra, India</h3>
+
+                        <p>History • Beauty • Heritage</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="caption">
+
+                    <h2>🕌 Agra, India 🇮🇳</h2>
+
+                    <p>
+                        Visit the magnificent Taj Mahal,
+                        one of India's most famous
+                        historical landmarks.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= TRAVEL STORY ================= -->
+
+    <section class="story" id="story">
+
+        <h2>🌎 My Travel Story</h2>
+
+        <p>
+            Travel is not just about visiting new places.
+            It is about discovering new cultures, meeting
+            new people and creating memories that last forever.
+            Every destination has its own story, and every
+            journey gives us a chance to experience something new.
+        </p>
+
+    </section>
+
+
+
+    <!-- ================= LIGHTBOX ================= -->
+
+    <div class="lightbox" id="lightbox">
+
+        <span class="close" onclick="closeImage()">
+            &times;
+        </span>
+
+        <img id="lightboxImage" src="" alt="Large travel photo">
+
+    </div>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h3>🌍 Travel • Explore • Discover ✈️</h3>
+
+        <p>
+            © 2026 My Travel Blog | Photo Gallery
+        </p>
+
+    </footer>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        function openImage(imageName) {
+
+            document.getElementById("lightboxImage").src = imageName;
+
+            document.getElementById("lightbox").style.display = "flex";
+
+        }
+
+
+        function closeImage() {
+
+            document.getElementById("lightbox").style.display = "none";
+
+        }
+
+
+        /* Close lightbox when clicking outside image */
+
+        document.getElementById("lightbox").addEventListener(
+            "click",
+            function(event) {
+
+                if (event.target === this) {
+
+                    closeImage();
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
+
+
